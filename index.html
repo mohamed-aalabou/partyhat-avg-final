@@ -1,0 +1,1889 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>PartyHat — ABG Finals Pitch</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800;900&amp;display=swap"
+		/>
+		<style>
+			/* === GLOBAL RESET === */
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			/* === VIEWPORT BASE === */
+			/* ===========================================
+           VIEWPORT FITTING: MANDATORY BASE STYLES
+           Include this ENTIRE file in every presentation.
+           These styles ensure slides fit exactly in the viewport.
+           =========================================== */
+
+			/* 1. Lock html/body to viewport */
+			html,
+			body {
+				height: 100%;
+				overflow-x: hidden;
+			}
+
+			html {
+				scroll-snap-type: y mandatory;
+				scroll-behavior: smooth;
+			}
+
+			/* 2. Each slide = exact viewport height */
+			.slide {
+				width: 100vw;
+				height: 100vh;
+				height: 100dvh; /* Dynamic viewport height for mobile browsers */
+				overflow: hidden; /* CRITICAL: Prevent ANY overflow */
+				scroll-snap-align: start;
+				display: flex;
+				flex-direction: column;
+				position: relative;
+			}
+
+			/* 3. Content container with flex for centering */
+			.slide-content {
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				max-height: 100%;
+				overflow: hidden; /* Double-protection against overflow */
+				padding: var(--slide-padding);
+			}
+
+			/* 4. ALL typography uses clamp() for responsive scaling */
+			:root {
+				/* Titles scale from mobile to desktop */
+				--title-size: clamp(1.5rem, 5vw, 4rem);
+				--h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+				--h3-size: clamp(1rem, 2.5vw, 1.75rem);
+
+				/* Body text */
+				--body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+				--small-size: clamp(0.65rem, 1vw, 0.875rem);
+
+				/* Spacing scales with viewport */
+				--slide-padding: clamp(1rem, 4vw, 4rem);
+				--content-gap: clamp(0.5rem, 2vw, 2rem);
+				--element-gap: clamp(0.25rem, 1vw, 1rem);
+			}
+
+			/* 5. Cards/containers use viewport-relative max sizes */
+			.card,
+			.container,
+			.content-box {
+				max-width: min(90vw, 1000px);
+				max-height: min(80vh, 700px);
+			}
+
+			/* 6. Lists auto-scale with viewport */
+			.feature-list,
+			.bullet-list {
+				gap: clamp(0.4rem, 1vh, 1rem);
+			}
+
+			.feature-list li,
+			.bullet-list li {
+				font-size: var(--body-size);
+				line-height: 1.4;
+			}
+
+			/* 7. Grids adapt to available space */
+			.grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+				gap: clamp(0.5rem, 1.5vw, 1rem);
+			}
+
+			/* 8. Images constrained to viewport */
+			img,
+			.image-container {
+				max-width: 100%;
+				max-height: min(50vh, 400px);
+				object-fit: contain;
+			}
+
+			/* ===========================================
+           RESPONSIVE BREAKPOINTS
+           Aggressive scaling for smaller viewports
+           =========================================== */
+
+			/* Short viewports (< 700px height) */
+			@media (max-height: 700px) {
+				:root {
+					--slide-padding: clamp(0.75rem, 3vw, 2rem);
+					--content-gap: clamp(0.4rem, 1.5vw, 1rem);
+					--title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+					--h2-size: clamp(1rem, 3vw, 1.75rem);
+				}
+			}
+
+			/* Very short viewports (< 600px height) */
+			@media (max-height: 600px) {
+				:root {
+					--slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+					--content-gap: clamp(0.3rem, 1vw, 0.75rem);
+					--title-size: clamp(1.1rem, 4vw, 2rem);
+					--body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+				}
+
+				/* Hide non-essential elements */
+				.nav-dots,
+				.keyboard-hint,
+				.decorative {
+					display: none;
+				}
+			}
+
+			/* Extremely short (landscape phones, < 500px height) */
+			@media (max-height: 500px) {
+				:root {
+					--slide-padding: clamp(0.4rem, 2vw, 1rem);
+					--title-size: clamp(1rem, 3.5vw, 1.5rem);
+					--h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+					--body-size: clamp(0.65rem, 1vw, 0.85rem);
+				}
+			}
+
+			/* Narrow viewports (< 600px width) */
+			@media (max-width: 600px) {
+				:root {
+					--title-size: clamp(1.25rem, 7vw, 2.5rem);
+				}
+
+				/* Stack grids vertically */
+				.grid {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			/* ===========================================
+           REDUCED MOTION
+           Respect user preferences
+           =========================================== */
+			@media (prefers-reduced-motion: reduce) {
+				*,
+				*::before,
+				*::after {
+					animation-duration: 0.01ms !important;
+					transition-duration: 0.2s !important;
+				}
+
+				html {
+					scroll-behavior: auto;
+				}
+			}
+
+			/* === THEME === */
+			:root {
+				--bg-canvas: #f7f4ee;
+				--bg-elevated: #fffdf8;
+				--bg-soft: #efe5d7;
+				--bg-soft-2: #f3ecdf;
+				--text-primary: #0a0a0a;
+				--text-secondary: #6a635b;
+				--text-muted: #8a8177;
+				--accent: #ff6c01;
+				--accent-strong: #db5800;
+				--accent-soft: rgba(255, 108, 1, 0.12);
+				--line: rgba(10, 10, 10, 0.1);
+				--line-strong: rgba(10, 10, 10, 0.2);
+				--shadow: 0 1.5rem 4rem rgba(56, 39, 12, 0.08);
+				--font-display: "Red Hat Display", sans-serif;
+				--font-body: "Red Hat Display", sans-serif;
+				--radius-xl: clamp(1.25rem, 2vw, 2.5rem);
+				--radius-lg: clamp(0.8rem, 1.4vw, 1.5rem);
+				--radius-md: clamp(0.65rem, 1vw, 1rem);
+				--panel-padding: clamp(1rem, 2vw, 1.75rem);
+				--hero-size: clamp(2.8rem, 7vw, 6.25rem);
+				--quote-size: clamp(2rem, 5vw, 4rem);
+				--metric-size: clamp(1.75rem, 4vw, 2.8rem);
+				--section-number: clamp(3rem, 10vw, 9rem);
+				--eyebrow-size: clamp(0.72rem, 1.2vw, 0.9rem);
+				--caption-size: clamp(0.78rem, 1.2vw, 1rem);
+				--max-width: min(92vw, 1300px);
+				--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+				--duration-normal: 0.7s;
+				--duration-slow: 1.1s;
+			}
+
+			/* === BASE LAYOUT === */
+			body {
+				font-family: var(--font-body);
+				background:
+					radial-gradient(
+						circle at top left,
+						rgba(255, 108, 1, 0.08),
+						transparent 34%
+					),
+					linear-gradient(
+						180deg,
+						rgba(255, 253, 248, 0.78),
+						rgba(247, 244, 238, 1)
+					);
+				color: var(--text-primary);
+			}
+
+			main {
+				position: relative;
+			}
+
+			a {
+				color: inherit;
+			}
+
+			.progress-bar {
+				position: fixed;
+				inset: 0 auto auto 0;
+				width: 0;
+				height: clamp(0.2rem, 0.4vw, 0.35rem);
+				background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+				z-index: 100;
+				transition: width 0.35s ease;
+			}
+
+			.nav-dots {
+				position: fixed;
+				top: 50%;
+				right: clamp(0.7rem, 1.8vw, 1.5rem);
+				transform: translateY(-50%);
+				display: flex;
+				flex-direction: column;
+				gap: clamp(0.4rem, 1vw, 0.75rem);
+				z-index: 90;
+			}
+
+			.nav-dot {
+				width: clamp(0.6rem, 0.9vw, 0.85rem);
+				height: clamp(0.6rem, 0.9vw, 0.85rem);
+				border-radius: 999px;
+				border: 1px solid rgba(10, 10, 10, 0.22);
+				background: rgba(255, 253, 248, 0.7);
+				cursor: pointer;
+				transition:
+					transform 0.3s ease,
+					background 0.3s ease,
+					border-color 0.3s ease;
+			}
+
+			.nav-dot.active {
+				background: var(--accent);
+				border-color: var(--accent);
+				transform: scale(1.15);
+			}
+
+			.keyboard-hint {
+				position: fixed;
+				bottom: clamp(0.6rem, 1.8vw, 1.3rem);
+				right: clamp(1rem, 2vw, 1.5rem);
+				padding: clamp(0.45rem, 1vw, 0.6rem) clamp(0.65rem, 1.2vw, 0.9rem);
+				border-radius: 999px;
+				font-size: var(--small-size);
+				letter-spacing: 0.04em;
+				color: var(--text-secondary);
+				background: rgba(255, 253, 248, 0.78);
+				border: 1px solid rgba(10, 10, 10, 0.08);
+				backdrop-filter: blur(12px);
+				z-index: 70;
+			}
+
+			.slide::before,
+			.slide::after {
+				content: "";
+				position: absolute;
+				pointer-events: none;
+			}
+
+			.slide::before {
+				inset: clamp(0.7rem, 1.8vw, 1.4rem);
+				border: 1px solid rgba(10, 10, 10, 0.08);
+				border-radius: clamp(1.25rem, 2vw, 2rem);
+			}
+
+			.slide::after {
+				width: clamp(14rem, 34vw, 30rem);
+				height: clamp(14rem, 34vw, 30rem);
+				border-radius: 50%;
+				border: 1px solid rgba(255, 108, 1, 0.14);
+				top: calc(-1 * clamp(4rem, 10vw, 7rem));
+				right: calc(-1 * clamp(4rem, 9vw, 8rem));
+			}
+
+			.slide-content {
+				position: relative;
+				z-index: 1;
+			}
+
+			.frame {
+				width: 100%;
+				max-width: var(--max-width);
+				margin: 0 auto;
+				display: flex;
+				flex-direction: column;
+				gap: clamp(1rem, 2.6vw, 2rem);
+				min-height: 0;
+			}
+
+			.brand-row {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: var(--content-gap);
+				color: var(--text-secondary);
+				font-size: var(--small-size);
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+			}
+
+			.brand-mark {
+				display: inline-flex;
+				align-items: center;
+				gap: clamp(0.45rem, 1vw, 0.7rem);
+				font-weight: 600;
+				letter-spacing: 0.08em;
+			}
+
+			.brand-mark img {
+				width: clamp(1.8rem, 4vw, 2.5rem);
+				height: clamp(1.8rem, 4vw, 2.5rem);
+			}
+
+			.slide-no {
+				font-family: var(--font-display);
+				font-size: var(--section-number);
+				line-height: 0.8;
+				color: rgba(255, 108, 1, 0.12);
+				position: absolute;
+				top: clamp(1rem, 2vw, 1.6rem);
+				right: clamp(2.2rem, 5vw, 5rem);
+				z-index: 0;
+			}
+
+			.eyebrow {
+				font-size: var(--eyebrow-size);
+				letter-spacing: 0.18em;
+				text-transform: uppercase;
+				color: var(--accent-strong);
+				font-weight: 700;
+			}
+
+			.title {
+				font-family: var(--font-display);
+				font-size: var(--hero-size);
+				line-height: 0.95;
+				max-width: 12ch;
+			}
+
+			.title strong,
+			.display-accent {
+				color: var(--accent-strong);
+			}
+
+			.lead,
+			.quote-text,
+			.body-text,
+			.bullet-list li {
+				color: var(--text-secondary);
+				font-size: var(--body-size);
+				line-height: 1.45;
+			}
+
+			.lead {
+				max-width: 45ch;
+				font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+			}
+
+			.quote-text {
+				font-family: var(--font-display);
+				font-size: var(--quote-size);
+				font-weight: 700;
+				line-height: 0.98;
+				color: var(--text-primary);
+				max-width: 14ch;
+			}
+
+			.accent-line {
+				width: clamp(3rem, 10vw, 7rem);
+				height: 1px;
+				background: rgba(255, 108, 1, 0.4);
+			}
+
+			.label-chip {
+				align-self: flex-start;
+				padding: clamp(0.35rem, 0.8vw, 0.55rem) clamp(0.6rem, 1.1vw, 0.85rem);
+				border-radius: 999px;
+				background: var(--accent-soft);
+				color: var(--accent-strong);
+				font-size: var(--small-size);
+				font-weight: 600;
+				letter-spacing: 0.05em;
+				text-transform: uppercase;
+			}
+
+			.card {
+				background: rgba(255, 253, 248, 0.92);
+				border: 1px solid rgba(10, 10, 10, 0.08);
+				border-radius: var(--radius-xl);
+				box-shadow: var(--shadow);
+				padding: var(--panel-padding);
+				position: relative;
+				overflow: hidden;
+			}
+
+			.card::before {
+				content: "";
+				position: absolute;
+				inset: 0 auto auto 0;
+				width: 100%;
+				height: clamp(0.18rem, 0.35vw, 0.26rem);
+				background: linear-gradient(90deg, var(--accent), rgba(255, 108, 1, 0));
+			}
+
+			.card-title {
+				font-size: clamp(1rem, 1.9vw, 1.4rem);
+				line-height: 1.12;
+				font-weight: 600;
+				color: var(--text-primary);
+			}
+
+			.card-copy {
+				font-size: var(--body-size);
+				color: var(--text-secondary);
+				line-height: 1.45;
+			}
+
+			.accent-pill {
+				display: inline-flex;
+				align-items: center;
+				gap: clamp(0.35rem, 0.8vw, 0.55rem);
+				padding: clamp(0.36rem, 0.7vw, 0.5rem) clamp(0.6rem, 1vw, 0.85rem);
+				border: 1px solid rgba(255, 108, 1, 0.2);
+				border-radius: 999px;
+				background: rgba(255, 108, 1, 0.06);
+				font-size: var(--small-size);
+				color: var(--accent-strong);
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				font-weight: 700;
+			}
+
+			.accent-pill::before {
+				content: "";
+				width: clamp(0.45rem, 0.8vw, 0.55rem);
+				height: clamp(0.45rem, 0.8vw, 0.55rem);
+				border-radius: 999px;
+				background: var(--accent);
+			}
+
+			.divider-grid {
+				display: grid;
+				gap: clamp(0.75rem, 1.8vw, 1.2rem);
+				min-height: 0;
+			}
+
+			.two-col {
+				grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+				align-items: center;
+			}
+
+			.three-col {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+
+			.reveal {
+				opacity: 0;
+				transform: translateY(clamp(1rem, 2vw, 1.6rem));
+				transition:
+					opacity var(--duration-normal) var(--ease-out-expo),
+					transform var(--duration-normal) var(--ease-out-expo);
+			}
+
+			.slide.visible .reveal {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+			.delay-1 {
+				transition-delay: 0.08s;
+			}
+			.delay-2 {
+				transition-delay: 0.16s;
+			}
+			.delay-3 {
+				transition-delay: 0.24s;
+			}
+			.delay-4 {
+				transition-delay: 0.32s;
+			}
+			.delay-5 {
+				transition-delay: 0.4s;
+			}
+			.delay-6 {
+				transition-delay: 0.48s;
+			}
+
+			/* === HERO SLIDE === */
+			.hero-layout {
+				display: grid;
+				grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+				align-items: center;
+				gap: clamp(1rem, 3vw, 3rem);
+				min-height: 0;
+			}
+
+			.hero-copy {
+				display: flex;
+				flex-direction: column;
+				gap: clamp(0.8rem, 2vw, 1.25rem);
+				max-width: 48rem;
+			}
+
+			.belief-list {
+				display: grid;
+				gap: clamp(0.6rem, 1.5vw, 1rem);
+				list-style: none;
+				max-width: 38rem;
+			}
+
+			.belief-item {
+				display: grid;
+				grid-template-columns: auto 1fr;
+				align-items: start;
+				gap: clamp(0.65rem, 1vw, 0.9rem);
+				padding-top: clamp(0.7rem, 1vw, 1rem);
+				border-top: 1px solid rgba(10, 10, 10, 0.08);
+				font-size: clamp(1rem, 1.7vw, 1.35rem);
+				line-height: 1.3;
+				color: var(--text-primary);
+			}
+
+			.belief-index {
+				font-family: var(--font-display);
+				color: var(--accent);
+				font-size: clamp(1rem, 2vw, 1.45rem);
+				line-height: 1;
+			}
+
+			.hero-mark {
+				position: relative;
+				height: min(60vh, 32rem);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+
+			.hero-mark::before,
+			.hero-mark::after {
+				content: "";
+				position: absolute;
+				border-radius: 50%;
+			}
+
+			.hero-mark::before {
+				width: min(60vw, 30rem);
+				height: min(60vw, 30rem);
+				border: 1px solid rgba(255, 108, 1, 0.28);
+			}
+
+			.hero-mark::after {
+				width: min(46vw, 23rem);
+				height: min(46vw, 23rem);
+				border: 1px dashed rgba(10, 10, 10, 0.12);
+			}
+
+			.hero-logo {
+				width: min(42vw, 22rem);
+				opacity: 0.95;
+				filter: drop-shadow(0 1rem 2.6rem rgba(255, 108, 1, 0.1));
+			}
+
+			.hero-note {
+				position: absolute;
+				bottom: clamp(0.3rem, 1vw, 0.8rem);
+				right: clamp(0rem, 1vw, 0.8rem);
+				font-size: var(--small-size);
+				color: var(--text-muted);
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+			}
+
+			/* === PROBLEM SLIDE === */
+			.problem-grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: clamp(0.85rem, 1.8vw, 1.3rem);
+				min-height: 0;
+			}
+
+			.problem-card {
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				gap: clamp(0.65rem, 1.4vw, 1rem);
+				min-height: min(36vh, 20rem);
+			}
+
+			.metric {
+				font-family: var(--font-display);
+				font-size: var(--metric-size);
+				line-height: 0.95;
+				max-width: 8ch;
+			}
+
+			.problem-figure {
+				display: flex;
+				flex-direction: column;
+				gap: clamp(0.5rem, 1vw, 0.8rem);
+			}
+
+			/* === ROOT CAUSE SLIDE === */
+			.insight-layout {
+				display: grid;
+				gap: clamp(1rem, 2vw, 1.5rem);
+				align-content: center;
+			}
+
+			.pipeline-break {
+				display: grid;
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				gap: clamp(0.6rem, 1.4vw, 1rem);
+				align-items: center;
+				position: relative;
+			}
+
+			.pipeline-break::before {
+				content: "";
+				position: absolute;
+				left: clamp(1.8rem, 4vw, 3rem);
+				right: clamp(1.8rem, 4vw, 3rem);
+				top: 50%;
+				border-top: 1px dashed rgba(10, 10, 10, 0.18);
+				transform: translateY(-50%);
+				z-index: 0;
+			}
+
+			.break-node {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: clamp(0.5rem, 1vw, 0.7rem);
+				padding: clamp(0.85rem, 1.6vw, 1.1rem);
+				border-radius: var(--radius-lg);
+				background: rgba(255, 253, 248, 0.82);
+				border: 1px solid rgba(10, 10, 10, 0.08);
+				position: relative;
+				z-index: 1;
+				min-height: clamp(7rem, 16vh, 9rem);
+			}
+
+			.break-node span:first-child {
+				width: clamp(0.75rem, 1vw, 0.9rem);
+				height: clamp(0.75rem, 1vw, 0.9rem);
+				border-radius: 50%;
+				background: var(--accent);
+				box-shadow: 0 0 0 0.32rem rgba(255, 108, 1, 0.1);
+			}
+
+			.break-node strong {
+				font-size: clamp(1rem, 1.7vw, 1.25rem);
+				line-height: 1.1;
+			}
+
+			/* === SOLUTION SLIDE === */
+			.solution-layout {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr);
+				gap: clamp(1rem, 2vw, 1.5rem);
+				align-content: center;
+			}
+
+			.solution-headline {
+				font-family: var(--font-display);
+				font-size: clamp(2.1rem, 5.8vw, 5rem);
+				line-height: 0.95;
+				max-width: 14ch;
+			}
+
+			.pipeline-row {
+				display: flex;
+				flex-wrap: wrap;
+				gap: clamp(0.55rem, 1vw, 0.85rem);
+				align-items: center;
+			}
+
+			.pipeline-chip {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				padding: clamp(0.7rem, 1.1vw, 0.9rem) clamp(0.9rem, 1.5vw, 1.2rem);
+				border-radius: 999px;
+				border: 1px solid rgba(10, 10, 10, 0.1);
+				background: rgba(255, 253, 248, 0.88);
+				font-size: clamp(0.88rem, 1.35vw, 1.05rem);
+				font-weight: 600;
+				letter-spacing: 0.02em;
+				color: var(--text-primary);
+			}
+
+			.pipeline-arrow {
+				color: var(--accent);
+				font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+				line-height: 1;
+			}
+
+			.solution-points {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: clamp(0.7rem, 1.4vw, 1rem);
+			}
+
+			/* === DEMO SLIDE === */
+			.demo-slide::before {
+				border-color: rgba(255, 108, 1, 0.16);
+			}
+
+			.demo-layout {
+				display: grid;
+				gap: clamp(1rem, 2.5vw, 1.6rem);
+				align-content: center;
+				text-align: center;
+				justify-items: center;
+			}
+
+			.demo-layout .label-chip {
+				align-self: center;
+			}
+
+			.demo-url {
+				font-family: var(--font-display);
+				font-size: clamp(2.7rem, 8vw, 7rem);
+				line-height: 0.92;
+				letter-spacing: -0.03em;
+				text-decoration: none;
+				display: inline-block;
+				position: relative;
+				color: var(--text-primary);
+			}
+
+			.demo-url::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				right: 0;
+				bottom: clamp(-0.2rem, -0.6vw, -0.45rem);
+				height: clamp(0.35rem, 0.7vw, 0.55rem);
+				background: linear-gradient(
+					90deg,
+					rgba(255, 108, 1, 0.3),
+					rgba(255, 108, 1, 0.05)
+				);
+				z-index: -1;
+			}
+
+			.demo-caption {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: clamp(0.6rem, 1vw, 0.85rem);
+				color: var(--text-secondary);
+				font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+			}
+
+			.demo-caption span {
+				padding: clamp(0.45rem, 0.8vw, 0.55rem) clamp(0.7rem, 1.2vw, 0.9rem);
+				border-radius: 999px;
+				background: rgba(255, 253, 248, 0.9);
+				border: 1px solid rgba(10, 10, 10, 0.08);
+			}
+
+			.demo-shell {
+				width: min(72vw, 52rem);
+				border-radius: clamp(1.2rem, 2vw, 1.8rem);
+				border: 1px solid rgba(10, 10, 10, 0.1);
+				background:
+					linear-gradient(
+						180deg,
+						rgba(255, 108, 1, 0.08),
+						rgba(255, 108, 1, 0.01)
+					),
+					rgba(255, 253, 248, 0.92);
+				box-shadow: var(--shadow);
+				padding: clamp(0.9rem, 1.8vw, 1.2rem);
+			}
+
+			.demo-frame {
+				display: grid;
+				gap: clamp(0.85rem, 1.6vw, 1.1rem);
+			}
+
+			.demo-topline {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 1rem;
+				font-size: var(--small-size);
+				color: var(--text-muted);
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+			}
+
+			.demo-progress {
+				position: relative;
+				height: clamp(0.45rem, 0.8vw, 0.6rem);
+				border-radius: 999px;
+				background: rgba(10, 10, 10, 0.08);
+				overflow: hidden;
+			}
+
+			.demo-progress::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				width: 72%;
+				background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+				border-radius: 999px;
+				animation: pulse-bar 2.6s ease-in-out infinite;
+			}
+
+			@keyframes pulse-bar {
+				0%,
+				100% {
+					width: 62%;
+				}
+				50% {
+					width: 82%;
+				}
+			}
+
+			.demo-whisper {
+				font-size: clamp(1rem, 1.9vw, 1.35rem);
+				color: var(--text-primary);
+			}
+
+			/* === COMPARISON SLIDE === */
+			.compare-grid {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: clamp(0.8rem, 1.8vw, 1.3rem);
+				min-height: 0;
+			}
+
+			.compare-card {
+				display: flex;
+				flex-direction: column;
+				gap: clamp(0.8rem, 1.5vw, 1rem);
+			}
+
+			.compare-header {
+				display: flex;
+				justify-content: space-between;
+				align-items: flex-start;
+				gap: clamp(0.8rem, 1vw, 1rem);
+				padding-bottom: clamp(0.7rem, 1vw, 0.9rem);
+				border-bottom: 1px solid rgba(10, 10, 10, 0.08);
+			}
+
+			.compare-title {
+				font-family: var(--font-display);
+				font-size: clamp(1.45rem, 2.8vw, 2.35rem);
+				line-height: 0.98;
+			}
+
+			.compare-list {
+				display: grid;
+				gap: clamp(0.65rem, 1vw, 0.85rem);
+			}
+
+			.compare-row {
+				display: grid;
+				grid-template-columns: minmax(4rem, 5rem) 1fr;
+				gap: clamp(0.75rem, 1vw, 0.9rem);
+				align-items: start;
+			}
+
+			.compare-label {
+				font-size: var(--small-size);
+				font-weight: 700;
+				letter-spacing: 0.08em;
+				color: var(--accent-strong);
+				text-transform: uppercase;
+			}
+
+			.compare-value {
+				font-size: clamp(0.96rem, 1.45vw, 1.15rem);
+				line-height: 1.35;
+				color: var(--text-primary);
+			}
+
+			/* === BUILT SLIDE === */
+			.check-grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: clamp(0.75rem, 1.5vw, 1rem);
+			}
+
+			.check-card {
+				min-height: clamp(5.8rem, 14vh, 7.4rem);
+				display: flex;
+				align-items: flex-start;
+				gap: clamp(0.6rem, 1vw, 0.75rem);
+			}
+
+			.check-icon {
+				width: clamp(1.4rem, 2vw, 1.7rem);
+				height: clamp(1.4rem, 2vw, 1.7rem);
+				border-radius: 50%;
+				background: var(--accent);
+				color: var(--bg-elevated);
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				font-size: clamp(0.75rem, 1vw, 0.95rem);
+				flex: 0 0 auto;
+				margin-top: clamp(0.1rem, 0.2vw, 0.15rem);
+			}
+
+			.closing-line {
+				font-family: var(--font-display);
+				font-size: clamp(1.45rem, 2.8vw, 2.4rem);
+				line-height: 1;
+				max-width: 20ch;
+			}
+
+			/* === MARKET SLIDE === */
+			.market-layout {
+				display: grid;
+				grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+				gap: clamp(1rem, 2.5vw, 2rem);
+				align-items: center;
+			}
+
+			.market-bullets {
+				display: grid;
+				gap: clamp(0.75rem, 1.5vw, 1rem);
+				list-style: none;
+			}
+
+			.market-bullets li {
+				display: grid;
+				grid-template-columns: auto 1fr;
+				gap: clamp(0.65rem, 1vw, 0.85rem);
+				align-items: start;
+				padding: clamp(0.7rem, 1vw, 0.9rem) 0;
+				border-bottom: 1px solid rgba(10, 10, 10, 0.08);
+			}
+
+			.market-bullets li:last-child {
+				border-bottom: 0;
+			}
+
+			.market-dot {
+				width: clamp(0.7rem, 1vw, 0.85rem);
+				height: clamp(0.7rem, 1vw, 0.85rem);
+				margin-top: clamp(0.25rem, 0.4vw, 0.4rem);
+				border-radius: 50%;
+				background: var(--accent);
+				box-shadow: 0 0 0 0.4rem rgba(255, 108, 1, 0.1);
+			}
+
+			/* === AVALANCHE SLIDE === */
+			.pillars-grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: clamp(0.8rem, 1.6vw, 1.1rem);
+			}
+
+			.pillar-card {
+				min-height: clamp(12rem, 28vh, 15rem);
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				gap: clamp(0.8rem, 1.3vw, 1rem);
+			}
+
+			.pillar-index {
+				font-size: var(--small-size);
+				letter-spacing: 0.18em;
+				color: var(--text-muted);
+				text-transform: uppercase;
+			}
+
+			/* === TEAM SLIDE === */
+			.team-grid {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: clamp(0.9rem, 1.8vw, 1.3rem);
+				align-items: stretch;
+			}
+
+			.team-card {
+				display: flex;
+				flex-direction: column;
+				gap: clamp(0.9rem, 1.5vw, 1.1rem);
+				min-height: clamp(14rem, 32vh, 18rem);
+			}
+
+			.team-role {
+				font-size: var(--small-size);
+				letter-spacing: 0.16em;
+				text-transform: uppercase;
+				color: var(--accent-strong);
+				font-weight: 700;
+			}
+
+			.team-name {
+				font-family: var(--font-display);
+				font-size: clamp(2rem, 4vw, 3.2rem);
+				line-height: 0.92;
+			}
+
+			.team-points {
+				display: grid;
+				gap: clamp(0.55rem, 0.9vw, 0.75rem);
+				list-style: none;
+			}
+
+			.team-points li {
+				padding-left: clamp(1rem, 1.4vw, 1.2rem);
+				position: relative;
+				font-size: clamp(0.96rem, 1.45vw, 1.12rem);
+				color: var(--text-secondary);
+				line-height: 1.35;
+			}
+
+			.team-points li::before {
+				content: "";
+				position: absolute;
+				left: 0;
+				top: clamp(0.45rem, 0.7vw, 0.52rem);
+				width: clamp(0.35rem, 0.55vw, 0.45rem);
+				height: clamp(0.35rem, 0.55vw, 0.45rem);
+				border-radius: 50%;
+				background: var(--accent);
+			}
+
+			.team-footer {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: clamp(1rem, 2vw, 1.5rem);
+				padding-top: clamp(0.9rem, 1.5vw, 1.1rem);
+				border-top: 1px solid rgba(10, 10, 10, 0.08);
+			}
+
+			.team-footer img {
+				width: clamp(3rem, 7vw, 4.25rem);
+				height: clamp(3rem, 7vw, 4.25rem);
+			}
+
+			/* === RESPONSIVE ADJUSTMENTS === */
+			@media (max-width: 980px) {
+				.hero-layout,
+				.market-layout,
+				.two-col {
+					grid-template-columns: 1fr;
+				}
+
+				.problem-grid,
+				.check-grid,
+				.solution-points,
+				.pillars-grid,
+				.pipeline-break {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.problem-grid > :last-child,
+				.check-grid > :last-child,
+				.solution-points > :last-child,
+				.pillars-grid > :last-child {
+					grid-column: 1 / -1;
+				}
+
+				.slide::after {
+					width: min(72vw, 28rem);
+					height: min(72vw, 28rem);
+				}
+
+				.hero-mark {
+					height: min(34vh, 18rem);
+				}
+
+				.demo-shell {
+					width: 100%;
+				}
+			}
+
+			@media (max-width: 720px) {
+				.nav-dots {
+					right: clamp(0.35rem, 1vw, 0.6rem);
+				}
+
+				.slide-no {
+					right: clamp(1.2rem, 2.5vw, 2rem);
+				}
+
+				.compare-row {
+					grid-template-columns: 1fr;
+					gap: clamp(0.25rem, 0.5vw, 0.35rem);
+				}
+
+				.brand-row,
+				.team-footer,
+				.demo-topline {
+					flex-direction: column;
+					align-items: flex-start;
+				}
+
+				.demo-layout {
+					text-align: left;
+					justify-items: start;
+				}
+
+				.demo-caption {
+					justify-content: flex-start;
+				}
+
+				.compare-grid,
+				.team-grid {
+					gap: clamp(0.6rem, 1.4vw, 0.8rem);
+				}
+
+				.problem-grid,
+				.check-grid,
+				.solution-points,
+				.pillars-grid,
+				.pipeline-break {
+					gap: clamp(0.55rem, 1.1vw, 0.75rem);
+				}
+			}
+
+			@media (max-width: 540px) {
+				.team-name {
+					font-size: clamp(1.55rem, 6vw, 2.05rem);
+				}
+
+				.team-points li,
+				.compare-value,
+				.card-copy {
+					font-size: clamp(0.82rem, 2.2vw, 0.94rem);
+				}
+
+				.compare-card,
+				.team-card {
+					padding: clamp(0.8rem, 1.5vw, 1rem);
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="progress-bar" aria-hidden="true"></div>
+		<nav class="nav-dots" aria-label="Slide navigation"></nav>
+		<div class="keyboard-hint">Arrow keys · Space · Swipe</div>
+
+		<main>
+			<!-- === SLIDE 1: OPENING BELIEF === -->
+			<section
+				class="slide visible"
+				id="slide-1"
+				data-slide-title="Opening Belief"
+			>
+				<div class="slide-no">01</div>
+				<div class="slide-content">
+					<div class="frame hero-layout">
+						<div class="hero-copy">
+							<div class="brand-row reveal">
+								<div class="brand-mark">
+									<img src="assets/partyhat-logo.png" alt="PartyHat logo" />
+									<span>PartyHat / Avalanche Build Games</span>
+								</div>
+							</div>
+							<span class="eyebrow reveal delay-1">Our Beliefs</span>
+							<div class="accent-line reveal delay-2"></div>
+							<p class="quote-text reveal delay-2">
+								“We built PartyHat on two beliefs.”
+							</p>
+							<ul class="belief-list">
+								<li class="belief-item reveal delay-3">
+									<span class="belief-index">01</span>
+									<span
+										>The future of transactions is
+										<strong>agents talking to agents</strong></span
+									>
+								</li>
+								<li class="belief-item reveal delay-4">
+									<span class="belief-index">02</span>
+									<span
+										>In that world, code is law, and smart contracts
+										<strong>are the law</strong></span
+									>
+								</li>
+							</ul>
+						</div>
+						<div class="hero-mark reveal delay-4">
+							<img
+								class="hero-logo"
+								src="assets/partyhat-logo.png"
+								alt="PartyHat emblem"
+							/>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- === SLIDE 2: THE PROBLEM === -->
+			<section class="slide" id="slide-2" data-slide-title="The Problem">
+				<div class="slide-no">02</div>
+				<div class="slide-content">
+					<div class="frame">
+						<div class="brand-row reveal">
+							<span class="eyebrow">The Problem</span>
+						</div>
+						<div class="problem-grid">
+							<article class="card problem-card reveal delay-1">
+								<div class="problem-figure">
+									<span class="accent-pill">Cost + Delay</span>
+									<p class="metric">$5k–$50k</p>
+								</div>
+								<p class="card-copy">
+									Deploying a contract today still means agencies, audits,
+									coordination overhead, and weeks of waiting.
+								</p>
+							</article>
+							<article class="card problem-card reveal delay-2">
+								<div class="problem-figure">
+									<span class="accent-pill">Lost Ideas</span>
+									<p class="metric">Most ideas never make it on-chain.</p>
+								</div>
+								<p class="card-copy">
+									The Solidity barrier stops founders from turning strong
+									concepts into live smart contracts.
+								</p>
+							</article>
+							<article class="card problem-card reveal delay-3">
+								<div class="problem-figure">
+									<span class="accent-pill">Agent Limitation</span>
+									<p class="metric">
+										AI agents still cannot deploy their own infrastructure.
+									</p>
+								</div>
+								<p class="card-copy">
+									They can reason and act, but still stop short of shipping
+									trust-minimized systems.
+								</p>
+							</article>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- === SLIDE 3: ROOT CAUSE === -->
+			<section class="slide" id="slide-3" data-slide-title="The Root Cause">
+				<div class="slide-no">03</div>
+				<div class="slide-content">
+					<div class="frame insight-layout">
+						<div class="brand-row reveal">
+							<span class="eyebrow">The Root Cause</span>
+						</div>
+						<p class="quote-text reveal delay-1">
+							“Generation, testing, auditing, deployment: four different tools,
+							zero continuity.”
+						</p>
+						<p class="lead reveal delay-2">
+							No single system takes you from intent to production, so every
+							handoff becomes friction, latency, and risk.
+						</p>
+						<div class="pipeline-break reveal delay-3">
+							<div class="break-node">
+								<span></span>
+								<strong>Generation</strong>
+								<p class="card-copy">Prompt-driven, but isolated.</p>
+							</div>
+							<div class="break-node">
+								<span></span>
+								<strong>Testing</strong>
+								<p class="card-copy">Separate loop, separate context.</p>
+							</div>
+							<div class="break-node">
+								<span></span>
+								<strong>Auditing</strong>
+								<p class="card-copy">Manual review with no continuity.</p>
+							</div>
+							<div class="break-node">
+								<span></span>
+								<strong>Deployment</strong>
+								<p class="card-copy">Still gated by specialist tooling.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- === SLIDE 4: THE SOLUTION === -->
+			<section class="slide" id="slide-4" data-slide-title="The Solution">
+				<div class="slide-no">04</div>
+				<div class="slide-content">
+					<div class="frame solution-layout">
+						<div class="brand-row reveal">
+							<span class="eyebrow">The Solution</span>
+						</div>
+						<p class="solution-headline reveal delay-1">
+							<span class="display-accent">Deployed smart contract out.</span>
+							Under 5 minutes.
+						</p>
+						<div
+							class="pipeline-row reveal delay-2"
+							aria-label="PartyHat autonomous pipeline"
+						>
+							<span class="pipeline-chip">Architecture</span>
+							<span class="pipeline-arrow">→</span>
+							<span class="pipeline-chip">Code</span>
+							<span class="pipeline-arrow">→</span>
+							<span class="pipeline-chip">Tests</span>
+							<span class="pipeline-arrow">→</span>
+							<span class="pipeline-chip">Audit</span>
+							<span class="pipeline-arrow">→</span>
+							<span class="pipeline-chip">Deploy</span>
+						</div>
+						<div class="solution-points">
+							<article class="card reveal delay-3">
+								<p class="card-title">One autonomous pipeline</p>
+								<p class="card-copy">
+									One system handles the full chain instead of bouncing across
+									disconnected tools.
+								</p>
+							</article>
+							<article class="card reveal delay-4">
+								<p class="card-title">Continuity by design</p>
+								<p class="card-copy">
+									Architecture, implementation, validation, and release share
+									one execution context.
+								</p>
+							</article>
+							<article class="card reveal delay-5">
+								<p class="card-title">No Solidity required</p>
+								<p class="card-copy">
+									Founders describe the outcome they need and get on-chain
+									infrastructure in minutes.
+								</p>
+							</article>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- === SLIDE 5: LIVE DEMO === -->
+			<section
+				class="slide demo-slide"
+				id="slide-5"
+				data-slide-title="Live Demo"
+			>
+				<div class="slide-no">05</div>
+				<div class="slide-content">
+					<div class="frame demo-layout">
+						<div class="brand-row reveal">
+							<span class="eyebrow">Live Demo</span>
+						</div>
+						<span class="label-chip reveal delay-1"
+							>Let me show you, not tell you.</span
+						>
+						<a
+							class="demo-url reveal delay-2"
+							href="https://partyhat-app.vercel.app"
+							target="_blank"
+							rel="noreferrer"
+							>partyhat-app.vercel.app</a
+						>
+						<div class="demo-shell reveal delay-3">
+							<div class="demo-frame">
+								<div class="demo-topline">
+									<span>Deploying live</span>
+									<span>Token + Vesting Contract</span>
+								</div>
+								<div class="demo-progress" aria-hidden="true"></div>
+								<p class="demo-whisper">This is where we show. Not tell.</p>
+							</div>
+						</div>
+						<div class="demo-caption reveal delay-4">
+							<span>Natural language prompt</span>
+							<span>Autonomous contract pipeline</span>
+							<span>Production deployment in under 5 minutes</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- === SLIDE 6: BUILT FOR BOTH === -->
+			<section class="slide" id="slide-6" data-slide-title="Built for Both">
+				<div class="slide-no">06</div>
+				<div class="slide-content">
+					<div class="frame">
+						<div class="brand-row reveal">
+							<span class="eyebrow">Built for Both</span>
+							<span>Two users. One infrastructure layer.</span>
+						</div>
+						<div class="compare-grid">
+							<article class="card compare-card reveal delay-1">
+								<div class="compare-header">
+									<div>
+										<p class="compare-title">Founders</p>
+										<p class="card-copy">Natural language product builders</p>
+									</div>
+									<span class="accent-pill">Human UI</span>
+								</div>
+								<div class="compare-list">
+									<div class="compare-row">
+										<span class="compare-label">How</span>
+										<p class="compare-value">
+											Natural language UI from idea to deployed contract.
+										</p>
+									</div>
+									<div class="compare-row">
+										<span class="compare-label">Pay</span>
+										<p class="compare-value">
+											Traditional payment flow with familiar onboarding.
+										</p>
+									</div>
+									<div class="compare-row">
+										<span class="compare-label">Result</span>
+										<p class="compare-value">
+											Production-ready contracts without Solidity expertise.
+										</p>
+									</div>
+								</div>
+							</article>
+							<article class="card compare-card reveal delay-2">
+								<div class="compare-header">
+									<div>
+										<p class="compare-title">AI Agents</p>
+										<p class="card-copy">Autonomous infrastructure consumers</p>
+									</div>
+									<span class="accent-pill">MCP + x402</span>
+								</div>
+								<div class="compare-list">
+									<div class="compare-row">
+										<span class="compare-label">How</span>
+										<p class="compare-value">
+											Custom MCP server for agent-native deployment access.
+										</p>
+									</div>
+									<div class="compare-row">
+										<span class="compare-label">Pay</span>
+										<p class="compare-value">
+											x402 autonomous payments without human mediation.
+										</p>
+									</div>
+									<div class="compare-row">
+										<span class="compare-label">Result</span>
+										<p class="compare-value">
+											On-chain infrastructure on demand, when agents need it.
+										</p>
+									</div>
+								</div>
+							</article>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- === SLIDE 7: WHAT WE BUILT === -->
+			<section class="slide" id="slide-7" data-slide-title="What We Built">
+				<div class="slide-no">07</div>
+				<div class="slide-content">
+					<div class="frame">
+						<div class="brand-row reveal">
+							<span class="eyebrow">What We Built</span>
+							<span>Proof of execution</span>
+						</div>
+						<div class="check-grid">
+							<article class="card check-card reveal delay-1">
+								<span class="check-icon">✓</span>
+								<div>
+									<p class="card-title">Full-stack platform, live today</p>
+									<p class="card-copy">
+										Not a concept video. A working end-to-end product.
+									</p>
+								</div>
+							</article>
+							<article class="card check-card reveal delay-2">
+								<span class="check-icon">✓</span>
+								<div>
+									<p class="card-title">End-to-end in under 5 minutes</p>
+									<p class="card-copy">
+										Intent to deployment compressed into one autonomous flow.
+									</p>
+								</div>
+							</article>
+							<article class="card check-card reveal delay-3">
+								<span class="check-icon">✓</span>
+								<div>
+									<p class="card-title">Multi-contract systems</p>
+									<p class="card-copy">
+										Handles dependency-aware deployments, not just isolated
+										contracts.
+									</p>
+								</div>
+							</article>
+							<article class="card check-card reveal delay-4">
+								<span class="check-icon">✓</span>
+								<div>
+									<p class="card-title">Custom MCP + x402 support</p>
+									<p class="card-copy">
+										Built for agentic access and autonomous payments from day
+										one.
+									</p>
+								</div>
+							</article>
+							<article class="card check-card reveal delay-5">
+								<span class="check-icon">✓</span>
+								<div>
+									<p class="card-title">A2A support</p>
+									<p class="card-copy">
+										Designed for agent-to-agent workflows, not only human
+										interfaces.
+									</p>
+								</div>
+							</article>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- === SLIDE 8: THE MARKET === -->
+			<section class="slide" id="slide-8" data-slide-title="The Market">
+				<div class="slide-no">08</div>
+				<div class="slide-content">
+					<div class="frame market-layout">
+						<div class="divider-grid">
+							<div class="brand-row reveal">
+								<span class="eyebrow">The Market</span>
+							</div>
+							<p class="quote-text reveal delay-1">
+								PartyHat is the deployment layer for the
+								<span class="display-accent">agentic internet.</span>
+							</p>
+							<p class="lead reveal delay-2">
+								As more autonomous actors transact on-chain, infrastructure
+								creation becomes a recurring primitive, not a rare event.
+							</p>
+						</div>
+						<ul class="market-bullets">
+							<li class="reveal delay-3">
+								<span class="market-dot"></span>
+								<p class="compare-value">
+									Millions of builders are blocked by the Solidity barrier.
+								</p>
+							</li>
+							<li class="reveal delay-4">
+								<span class="market-dot"></span>
+								<p class="compare-value">
+									Billions in autonomous agent transactions are coming on-chain.
+								</p>
+							</li>
+							<li class="reveal delay-5">
+								<span class="market-dot"></span>
+								<p class="compare-value">
+									Every one of them needs infrastructure that can be created on
+									demand.
+								</p>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<!-- === SLIDE 9: AVALANCHE NATIVE === -->
+			<section class="slide" id="slide-9" data-slide-title="Avalanche Native">
+				<div class="slide-no">09</div>
+				<div class="slide-content">
+					<div class="frame">
+						<div class="brand-row reveal">
+							<span class="eyebrow">Avalanche Native</span>
+						</div>
+						<p class="title reveal delay-1">
+							Built to scale with the
+							<span class="display-accent">Avalanche ecosystem.</span>
+						</p>
+						<div class="pillars-grid">
+							<article class="card pillar-card reveal delay-2">
+								<span class="pillar-index">01 / C-Chain</span>
+								<div>
+									<p class="card-title">C-Chain optimized</p>
+									<p class="card-copy">
+										Built around fast finality and production-ready deployment
+										flows.
+									</p>
+								</div>
+								<span class="accent-pill">Today</span>
+							</article>
+							<article class="card pillar-card reveal delay-3">
+								<span class="pillar-index">02 / Custom L1</span>
+								<div>
+									<p class="card-title">Custom L1 ready</p>
+									<p class="card-copy">
+										Ready for teams that need dedicated execution environments
+										as they scale.
+									</p>
+								</div>
+								<span class="accent-pill">Expandable</span>
+							</article>
+							<article class="card pillar-card reveal delay-4">
+								<span class="pillar-index">03 / Ecosystem Fit</span>
+								<div>
+									<p class="card-title">Aligned with the ecosystem</p>
+									<p class="card-copy">
+										Makes Avalanche a faster place to launch founder-led and
+										agent-led products.
+									</p>
+								</div>
+								<span class="accent-pill">Native path</span>
+							</article>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- === SLIDE 10: THE TEAM === -->
+			<section class="slide" id="slide-10" data-slide-title="The Team">
+				<div class="slide-no">10</div>
+				<div class="slide-content">
+					<div class="frame">
+						<div class="brand-row reveal">
+							<span class="eyebrow">The Team</span>
+						</div>
+						<div class="team-grid">
+							<article class="card team-card reveal delay-1">
+								<div>
+									<p class="team-role">Co-founder</p>
+									<p class="team-name">Mo</p>
+								</div>
+								<ul class="team-points">
+									<li>
+										2 exits and a track record of shipping AI systems at scale.
+									</li>
+									<li>Building in Web3 since 2016.</li>
+									<li>
+										Bridges product velocity, technical delivery, and execution.
+									</li>
+								</ul>
+							</article>
+							<article class="card team-card reveal delay-2">
+								<div>
+									<p class="team-role">Co-founder</p>
+									<p class="team-name">Meriem</p>
+								</div>
+								<ul class="team-points">
+									<li>MSc in AI across Germany and France.</li>
+									<li>
+										Depth in transformers, LLM systems, and applied model work.
+									</li>
+									<li>Cybersecurity and applied research background.</li>
+								</ul>
+							</article>
+						</div>
+						<div class="team-footer reveal delay-3">
+							<div>
+								<p class="closing-line">
+									PartyHat turns intent into on-chain infrastructure.
+								</p>
+								<p class="lead">
+									Founders use it. Agents call it. Avalanche scales it.
+								</p>
+							</div>
+							<img src="assets/partyhat-logo.png" alt="PartyHat closing logo" />
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<script>
+			/* === SLIDE PRESENTATION CONTROLLER === */
+			class SlidePresentation {
+				constructor() {
+					this.slides = Array.from(document.querySelectorAll(".slide"));
+					this.navDots = document.querySelector(".nav-dots");
+					this.progressBar = document.querySelector(".progress-bar");
+					this.currentSlide = 0;
+					this.prefersReducedMotion = window.matchMedia(
+						"(prefers-reduced-motion: reduce)",
+					).matches;
+					this.wheelLocked = false;
+					this.touchStartY = 0;
+					this.touchEndY = 0;
+
+					this.setupIntersectionObserver();
+					this.setupKeyboardNav();
+					this.setupWheelNav();
+					this.setupTouchNav();
+					this.setupProgressBar();
+					this.setupNavDots();
+					this.updateUI(0);
+				}
+
+				setupIntersectionObserver() {
+					const observer = new IntersectionObserver(
+						(entries) => {
+							entries.forEach((entry) => {
+								if (entry.isIntersecting) {
+									const index = this.slides.indexOf(entry.target);
+									entry.target.classList.add("visible");
+									this.updateUI(index);
+								}
+							});
+						},
+						{
+							threshold: 0.6,
+						},
+					);
+
+					this.slides.forEach((slide) => observer.observe(slide));
+				}
+
+				setupKeyboardNav() {
+					document.addEventListener("keydown", (event) => {
+						if (
+							["ArrowDown", "ArrowRight", "PageDown", " "].includes(event.key)
+						) {
+							event.preventDefault();
+							this.goToSlide(this.currentSlide + 1);
+						}
+
+						if (["ArrowUp", "ArrowLeft", "PageUp"].includes(event.key)) {
+							event.preventDefault();
+							this.goToSlide(this.currentSlide - 1);
+						}
+
+						if (event.key === "Home") {
+							event.preventDefault();
+							this.goToSlide(0);
+						}
+
+						if (event.key === "End") {
+							event.preventDefault();
+							this.goToSlide(this.slides.length - 1);
+						}
+					});
+				}
+
+				setupWheelNav() {
+					window.addEventListener(
+						"wheel",
+						(event) => {
+							if (this.wheelLocked || Math.abs(event.deltaY) < 18) {
+								return;
+							}
+
+							event.preventDefault();
+							this.wheelLocked = true;
+
+							if (event.deltaY > 0) {
+								this.goToSlide(this.currentSlide + 1);
+							} else {
+								this.goToSlide(this.currentSlide - 1);
+							}
+
+							window.setTimeout(
+								() => {
+									this.wheelLocked = false;
+								},
+								this.prefersReducedMotion ? 200 : 700,
+							);
+						},
+						{ passive: false },
+					);
+				}
+
+				setupTouchNav() {
+					window.addEventListener(
+						"touchstart",
+						(event) => {
+							this.touchStartY = event.changedTouches[0].clientY;
+						},
+						{ passive: true },
+					);
+
+					window.addEventListener(
+						"touchend",
+						(event) => {
+							this.touchEndY = event.changedTouches[0].clientY;
+							const deltaY = this.touchStartY - this.touchEndY;
+
+							if (Math.abs(deltaY) < 60) {
+								return;
+							}
+
+							if (deltaY > 0) {
+								this.goToSlide(this.currentSlide + 1);
+							} else {
+								this.goToSlide(this.currentSlide - 1);
+							}
+						},
+						{ passive: true },
+					);
+				}
+
+				setupProgressBar() {
+					window.addEventListener(
+						"scroll",
+						() => {
+							const maxScroll =
+								document.documentElement.scrollHeight - window.innerHeight;
+							const ratio = maxScroll <= 0 ? 1 : window.scrollY / maxScroll;
+							this.progressBar.style.width = `${Math.max(0, Math.min(1, ratio)) * 100}%`;
+						},
+						{ passive: true },
+					);
+				}
+
+				setupNavDots() {
+					this.slides.forEach((slide, index) => {
+						const dot = document.createElement("button");
+						dot.className = "nav-dot";
+						dot.type = "button";
+						dot.setAttribute(
+							"aria-label",
+							`Go to slide ${index + 1}: ${slide.dataset.slideTitle}`,
+						);
+						dot.addEventListener("click", () => this.goToSlide(index));
+						this.navDots.appendChild(dot);
+					});
+				}
+
+				goToSlide(index) {
+					const boundedIndex = Math.max(
+						0,
+						Math.min(index, this.slides.length - 1),
+					);
+					const behavior = this.prefersReducedMotion ? "auto" : "smooth";
+					this.slides[boundedIndex].scrollIntoView({
+						behavior,
+						block: "start",
+					});
+					this.updateUI(boundedIndex);
+				}
+
+				updateUI(index) {
+					this.currentSlide = index;
+					const dots = Array.from(this.navDots.children);
+					dots.forEach((dot, dotIndex) => {
+						dot.classList.toggle("active", dotIndex === index);
+					});
+
+					const progress = ((index + 1) / this.slides.length) * 100;
+					this.progressBar.style.width = `${progress}%`;
+				}
+			}
+
+			new SlidePresentation();
+		</script>
+	</body>
+</html>
